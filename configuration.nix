@@ -4,6 +4,7 @@
   imports =
     [ ./hardware-configuration.nix
 
+      ./modules/user.nix
       ./modules/zsh.nix
       ./modules/apps/personal.nix
       ./modules/vm/guest.nix
@@ -74,20 +75,9 @@
     pulse.enable = true;
   };
 
-  # User
-  users.users."neria" = {
-    isNormalUser = true;
-    description = "neria";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-    ];
-  };
-
   programs.firefox.enable = true;
 
   # Nix
-  nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   system.stateVersion = "26.11";

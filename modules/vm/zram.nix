@@ -1,14 +1,10 @@
-# Compressed in-memory swap (zram).
-# This VM has ~3.8 GiB of RAM; zram prevents OOM kills under load.
+# Compressed swap as an OOM safety net (KDE + builds once exceeded RAM).
 { ... }:
 
 {
-  config = {
-    zramSwap = {
-      enable = true;
-      memoryPercent = 50;
-    };
-
-    boot.kernel.sysctl."vm.swappiness" = 100;
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
   };
+  boot.kernel.sysctl."vm.swappiness" = 100;
 }
